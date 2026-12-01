@@ -107,10 +107,11 @@ import {
   type MovieRecorder,
 } from "../engine/movie";
 import {
-  createDefaultSynthSettings,
+  createStartupSynthSettings,
   normalizeSynthSettings,
   type SynthSettings,
 } from "../engine/synth";
+import { isHosted } from "../plugin/host";
 
 /** 26 Snapshot locations, one per letter key A-Z. */
 export const SNAPSHOT_COUNT = 26;
@@ -678,7 +679,7 @@ export const useM = create<MStore>((set, get) => ({
   midiViewTransport: [],
   midiViewNextId: 0,
   movieRecorder: EMPTY_MOVIE_RECORDER,
-  synthSettings: createDefaultSynthSettings(),
+  synthSettings: createStartupSynthSettings(isHosted()),
   cyclicResetEpochs: [0, 0, 0, 0],
   midiEditRange: { from: 0, to: 15 },
   midiEditCounter: 0,
@@ -1273,7 +1274,7 @@ export const useM = create<MStore>((set, get) => ({
       midiViewTransport: [],
       midiViewNextId: 0,
       movieRecorder: EMPTY_MOVIE_RECORDER,
-      synthSettings: createDefaultSynthSettings(),
+      synthSettings: createStartupSynthSettings(isHosted()),
       continuousConducting: freshContinuousConducting(),
     }));
     return result;
@@ -1321,7 +1322,7 @@ export const useM = create<MStore>((set, get) => ({
       midiViewTransport: [],
       midiViewNextId: 0,
       movieRecorder: EMPTY_MOVIE_RECORDER,
-      synthSettings: createDefaultSynthSettings(),
+      synthSettings: createStartupSynthSettings(isHosted()),
       continuousConducting: freshContinuousConducting(),
     }));
   },

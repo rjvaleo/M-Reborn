@@ -30,9 +30,42 @@ export function onWindowMoved(fn: () => void): () => void {
   };
 }
 
-export function useDraggable(id: string, def: Pos, options: { autoPlace?: boolean } = {}) {
+/**
+ * Pull a freshly placed window back inside what is actually on screen.
+ *
+ * `placeWindow` looks for a free slot and knows nothing about the viewport, so
+ * in a narrow frame the nearest free slot can be past the right edge — where
+ * the window's far controls cannot be reached. A free slot inside the view is
+ * tried first; failing that the window overlaps its neighbours, in front.
+ */
+function fitInView(
+  placed: Pos, size: WorkspaceSize, element: HTMLElement, scale: number,
+  occupied: WorkspaceRect[],
+): Pos {
+  if (typeof window === "undefined") return placed;
+  const origin = (element.offsetParent ?? element.parentElement)?.getBoundingClientRect();
+  const maxX = Math.max(0, (window.innerWidth - (origin?.left ?? 0)) / scale - size.width - WINDOW_GAP);
+  const maxY = Math.max(0, (window.innerHeight - (origin?.top ?? 0)) / scale - size.height - WINDOW_GAP);
+  const inView = (point: Pos) => point.x <= maxX && point.y <= maxY;
+  if (inView(placed)) return placed;
+  const below = occupied.reduce((bottom, rect) => Math.max(bottom, rect.y + rect.height), 0);
+  for (const preferred of [
+    { x: Math.min(placed.x, maxX), y: Math.min(below + WINDOW_GAP, maxY) },
+    { x: WINDOW_GAP, y: Math.min(below + WINDOW_GAP, maxY) },
+    { x: Math.min(placed.x, maxX), y: Math.min(placed.y, maxY) },
+  ]) {
+    const retry = placeWindow(preferred, size, occupied, WINDOW_GAP);
+    if (inView(retry)) return retry;
+  }
+  return { x: Math.min(placed.x, maxX), y: Math.min(placed.y, maxY) };
+}
+
+export function useDraggable(
+  id: string, def: Pos, options: { autoPlace?: boolean; keepInView?: boolean } = {},
+) {
   const scale = useWorkspaceScale();
   const autoPlace = options.autoPlace ?? false;
+  const keepInView = options.keepInView ?? false;
   const elementRef = useRef<HTMLElement | null>(null);
   const ref = useCallback((element: HTMLElement | null) => {
     elementRef.current = element;
@@ -98,6 +131,11 @@ export function useDraggable(id: string, def: Pos, options: { autoPlace?: boolea
         occupiedRects(),
         WINDOW_GAP,
       );
+      if (keepInView) {
+        next = fitInView(next, size, element, scale, occupiedRects());
+        zCounter += 1;
+        setZ(zCounter);
+      }
       posRef.current = next;
       setPos(next);
     }
@@ -116,7 +154,7 @@ export function useDraggable(id: string, def: Pos, options: { autoPlace?: boolea
       registeredWindows.delete(id);
       moveListeners.forEach((fn) => fn());
     };
-  }, [autoPlace, def.x, elementSize, id, occupiedRects]);
+  }, [autoPlace, def.x, elementSize, id, keepInView, occupiedRects, scale]);
 
   const onPointerDown = useCallback(
     (e: React.PointerEvent) => {

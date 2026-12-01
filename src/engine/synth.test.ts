@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   DEFAULT_SYNTH_SETTINGS,
   createDefaultSynthSettings,
+  createStartupSynthSettings,
   normalizeSynthSettings,
   synthFrequency,
 } from "./synth";
@@ -115,5 +116,17 @@ describe("built-in synth controls", () => {
     expect(patches.every((patch) => patch !== DEFAULT_SYNTH_SETTINGS)).toBe(true);
     patches[0].waveform = "square";
     expect(patches[1].waveform).toBe("triangle");
+  });
+
+  it("starts switched on in a browser and off in a host", () => {
+    // A browser has no host instrument: off there is simply silence.
+    expect(createStartupSynthSettings(false).map((patch) => patch.enabled))
+      .toEqual([true, true, true, true]);
+    // In the plugin the MIDI already drives an instrument, so it stays off.
+    expect(createStartupSynthSettings(true).map((patch) => patch.enabled))
+      .toEqual([false, false, false, false]);
+    // Nothing but the power state differs from the shipped patch.
+    expect(createStartupSynthSettings(false)[0])
+      .toEqual({ ...DEFAULT_SYNTH_SETTINGS, enabled: true });
   });
 });

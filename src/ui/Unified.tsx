@@ -124,7 +124,7 @@ const CYCLIC: { id: CyclicVariable; name: string }[] = [
   { id: "rhythm", name: "Rhythm" },
 ];
 
-function Win({ id, defX, defY, title, note, menuItems, children, className, onClose }: {
+function Win({ id, defX, defY, title, note, menuItems, children, className, onClose, keepInView }: {
   id: string;
   defX: number;
   defY: number;
@@ -133,10 +133,12 @@ function Win({ id, defX, defY, title, note, menuItems, children, className, onCl
   menuItems?: MenuItem[];
   className?: string;
   onClose?: () => void;
+  /** Open fully inside the visible area, even if that means overlapping. */
+  keepInView?: boolean;
   children: React.ReactNode;
 }) {
   const { ref, pos, z, onPointerDown, bringToFront } = useDraggable(
-    id, { x: defX, y: defY }, { autoPlace: Boolean(onClose) },
+    id, { x: defX, y: defY }, { autoPlace: Boolean(onClose), keepInView },
   );
   const context = useWindowContextMenu(menuItems ?? []);
   return (
@@ -192,6 +194,9 @@ export function Unified({ openVoiceColor }: { openVoiceColor?: (voice: number) =
     : new Set([
     ...APP_WINDOWS.filter((window) => window.permanent).map((window) => window.id),
     "pattern-editor", "midi-view",
+    // In a plain browser the built-in synth is the only sound there is, so its
+    // window opens with the rest. In a host it stays closed, as above.
+    ...(isPlugin() ? [] : ["synth"]),
   ]));
   const project = useM((s) => s.project);
   const documentName = useM((s) => s.documentName);
@@ -945,7 +950,7 @@ export function Unified({ openVoiceColor }: { openVoiceColor?: (voice: number) =
           onClose={() => hideWindow("midi-view")}><MidiView /></Win>}
 
         {rendersHere("synth") && <Win id="synth" defX={90} defY={200} title="Synth"
-          note="built-in subtractive instrument" className="u-synth-win"
+          note="built-in subtractive instrument" className="u-synth-win" keepInView
           onClose={() => hideWindow("synth")}><SynthWindow /></Win>}
 
         {/* Pattern Editor — M-style editor window with a resizable grid */}

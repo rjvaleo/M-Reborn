@@ -86,6 +86,16 @@ export function createDefaultSynthSettings(voices = 4): SynthSettings[] {
   return Array.from({ length: voices }, () => ({ ...DEFAULT_SYNTH_SETTINGS }));
 }
 
+/**
+ * The patches a session starts with. In a host the synth stays off, for the
+ * reason given on `DEFAULT_SYNTH_SETTINGS`. In a plain browser there is no host
+ * instrument, so off means silence: there the built-in synth is the only thing
+ * to hear, and it starts switched on.
+ */
+export function createStartupSynthSettings(hosted: boolean, voices = 4): SynthSettings[] {
+  return createDefaultSynthSettings(voices).map((patch) => ({ ...patch, enabled: !hosted }));
+}
+
 const clamp = (value: number, low: number, high: number) =>
   Math.max(low, Math.min(high, Number.isFinite(value) ? value : low));
 
