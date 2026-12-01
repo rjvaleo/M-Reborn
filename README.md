@@ -1,17 +1,17 @@
-# idM
+# M Reborn
 
 **An algorithmic composer inspired by M, the classic sequencer.**
 
-You do not write notes in idM. You set up processes — patterns, cyclic
+You do not write notes in M Reborn. You set up processes — patterns, cyclic
 variables, note-order mixes, density and transposition tables — and then you
 play *those*, live, while they generate. It is an instrument for composing by
 steering rather than by typing.
 
-idM generates **MIDI**. It runs as an **AU**, a **VST3**, a **CLAP**, a
+M Reborn generates **MIDI**. It runs as an **AU**, a **VST3**, a **CLAP**, a
 **standalone app**, and in a **browser**.
 
-[![CI](https://github.com/rjvaleo/idM/actions/workflows/ci.yml/badge.svg)](https://github.com/rjvaleo/idM/actions/workflows/ci.yml)
-[![Download](https://img.shields.io/github/v/release/rjvaleo/idM?label=download&color=E65100)](https://github.com/rjvaleo/idM/releases/latest)
+[![CI](https://github.com/rjvaleo/M-Reborn/actions/workflows/ci.yml/badge.svg)](https://github.com/rjvaleo/M-Reborn/actions/workflows/ci.yml)
+[![Download](https://img.shields.io/github/v/release/rjvaleo/M-Reborn?label=download&color=E65100)](https://github.com/rjvaleo/M-Reborn/releases/latest)
 [![Licence](https://img.shields.io/badge/licence-AGPL--3.0-blue)](LICENSE)
 [![Formats](https://img.shields.io/badge/formats-AU%20%7C%20VST3%20%7C%20CLAP%20%7C%20Standalone-8DC63F)](#formats)
 [![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-informational)](#platforms)
@@ -22,10 +22,10 @@ idM generates **MIDI**. It runs as an **AU**, a **VST3**, a **CLAP**, a
 > working in Ableton Live 12. Windows and Linux build and pass the engine and
 > transport suites on CI, but **nobody has run either in a DAW** — see
 > [Platforms](#platforms) for exactly what has and has not been run. If you try
-> it, [open an issue](https://github.com/rjvaleo/idM/issues); host reports are
+> it, [open an issue](https://github.com/rjvaleo/M-Reborn/issues); host reports are
 > the most useful thing anyone can send right now.
 
-![idM's full window suite in the light theme: Patterns, the transport, Snapshot,
+![M Reborn's full window suite in the light theme: Patterns, the transport, Snapshot,
 Midi View, the Pattern Editor, Cyclic Variables, the Variables grid and the Midi
 output strip.](docs/screenshots/idm-light.png)
 
@@ -37,8 +37,8 @@ output strip.](docs/screenshots/idm-light.png)
 
 | Format | Type | Built | Validated |
 |---|---|---|---|
-| **AU** | instrument (`aumu`, `idMa`) | yes | `auval` passes |
-| **AU** | MIDI FX (`aumi`, `idMm`) — for Logic's MIDI FX slot | yes | `auval` passes |
+| **AU** | instrument (`aumu`, `MRbn`) | yes | `auval` passes |
+| **AU** | MIDI FX (`aumi`, `MRbm`) — for Logic's MIDI FX slot | yes | `auval` passes |
 | **VST3** | instrument with MIDI out | yes | loads and emits under JUCE's VST3 host |
 | **CLAP** | instrument with MIDI out | yes | **not yet loaded in a CLAP host** |
 | **Standalone** | app with its own MIDI port and clock | yes | emits notes and 24-PPQN clock, heard from another process |
@@ -77,16 +77,16 @@ will need to allow it in System Settings ▸ Privacy & Security.
 
 ## Download
 
-**[Latest release →](https://github.com/rjvaleo/idM/releases/latest)**
+**[Latest release →](https://github.com/rjvaleo/M-Reborn/releases/latest)**
 
 | | | |
 |---|---|---|
-| **macOS** | universal, 11+ | [idM-macOS-universal.zip](https://github.com/rjvaleo/idM/releases/latest/download/idM-macOS-universal.zip) — AU, AU MIDI FX, VST3, CLAP, Standalone |
-| **Windows** | x64 | [idM-Windows-x64.zip](https://github.com/rjvaleo/idM/releases/latest/download/idM-Windows-x64.zip) — VST3, CLAP, Standalone |
-| **Linux** | x86_64 | [idM-Linux-x86_64.tar.gz](https://github.com/rjvaleo/idM/releases/latest/download/idM-Linux-x86_64.tar.gz) — VST3, CLAP, Standalone |
+| **macOS** | universal, 11+ | [M-Reborn-macOS-universal.zip](https://github.com/rjvaleo/M-Reborn/releases/latest/download/M-Reborn-macOS-universal.zip) — AU, AU MIDI FX, VST3, CLAP, Standalone |
+| **Windows** | x64 | [M-Reborn-Windows-x64.zip](https://github.com/rjvaleo/M-Reborn/releases/latest/download/M-Reborn-Windows-x64.zip) — VST3, CLAP, Standalone |
+| **Linux** | x86_64 | [M-Reborn-Linux-x86_64.tar.gz](https://github.com/rjvaleo/M-Reborn/releases/latest/download/M-Reborn-Linux-x86_64.tar.gz) — VST3, CLAP, Standalone |
 
 Every archive carries an `INSTALL.txt` with the paths for that platform, and
-[`SHA256SUMS.txt`](https://github.com/rjvaleo/idM/releases/latest/download/SHA256SUMS.txt)
+[`SHA256SUMS.txt`](https://github.com/rjvaleo/M-Reborn/releases/latest/download/SHA256SUMS.txt)
 covers all three.
 
 ### macOS needs one extra step
@@ -99,10 +99,10 @@ unzipped:
 xattr -dr com.apple.quarantine .
 ```
 
-Then copy `idM.component` and `idM MIDI.component` into
-`~/Library/Audio/Plug-Ins/Components/`, `idM.vst3` into
-`~/Library/Audio/Plug-Ins/VST3/`, `idM.clap` into
-`~/Library/Audio/Plug-Ins/CLAP/`, and `idM.app` wherever you like.
+Then copy `M Reborn.component` and `M Reborn MIDI.component` into
+`~/Library/Audio/Plug-Ins/Components/`, `M Reborn.vst3` into
+`~/Library/Audio/Plug-Ins/VST3/`, `M Reborn.clap` into
+`~/Library/Audio/Plug-Ins/CLAP/`, and `M Reborn.app` wherever you like.
 
 If you would rather not run that, [build from source](#build-from-source)
 instead — a local build is not quarantined.
@@ -125,9 +125,9 @@ Two things exist because of that:
 - The plugin publishes a **virtual MIDI port** of its own, so you can always
   reach it from outside the host.
 
-**In Ableton Live**, the working routing is: put idM on one MIDI track, add a
+**In Ableton Live**, the working routing is: put M Reborn on one MIDI track, add a
 second MIDI track with an instrument on it, set that track's **MIDI From** to
-the idM track, set the chooser below it to **idM**, and set **Monitor** to
+the M Reborn track, set the chooser below it to **M Reborn**, and set **Monitor** to
 **In**. That routing is what makes Live activate the bus.
 
 Per-host notes live in [`HOSTS.md`](HOSTS.md).
@@ -178,11 +178,11 @@ Sound Choice and MIDI import are deliberate exclusions.
 ## Run it in a browser
 
 ```bash
-./idm.sh start
+./mreborn.sh start
 ```
 
 That installs dependencies on first run, starts the dev server and opens the
-app. `./idm.sh stop`, `restart` and `status` do what they say; override the port
+app. `./mreborn.sh stop`, `restart` and `status` do what they say; override the port
 with `IDM_PORT=5200`. Or, by hand:
 
 ```bash
@@ -239,7 +239,7 @@ emits; the C++ engine is checked against every one of them:
 ./plugin/build/IdmConformance   # 13,225 values, 0 failures
 ./plugin/build/IdmHostTest      # start, stop, loop, locate, tempo, bypass
 ./plugin/build/IdmStateTest     # persistence; 300 edits while playing
-auval -v aumu idMa Rjvl
+auval -v aumu MRbn Rjvl
 ```
 
 The x86_64 half of the universal binary is checked rather than assumed —
@@ -316,20 +316,20 @@ project.
 
 ## Contributing
 
-Host reports are worth more than code right now. If you load idM in a DAW,
+Host reports are worth more than code right now. If you load M Reborn in a DAW,
 please say which host, which OS, which format, and whether MIDI reached
 anything — including when it did not.
 
-idM is a **clean-room** reimplementation, written from the published M 2.7
+M Reborn is a **clean-room** reimplementation, written from the published M 2.7
 manual. Please do not contribute decompiled or copied material from the original
 program.
 
 ## Licence
 
-idM is licensed under the **GNU Affero General Public License v3.0 or later** —
+M Reborn is licensed under the **GNU Affero General Public License v3.0 or later** —
 see [`LICENSE`](LICENSE).
 
 That is not an arbitrary pick. JUCE 9, which the plugin is built on, is
-dual-licensed AGPLv3-or-commercial, and idM does not hold a commercial JUCE
-licence — so AGPLv3 is the licence under which JUCE may be used here, and idM
+dual-licensed AGPLv3-or-commercial, and M Reborn does not hold a commercial JUCE
+licence — so AGPLv3 is the licence under which JUCE may be used here, and M Reborn
 inherits it. The VST3 SDK vendored with JUCE is MIT.

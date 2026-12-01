@@ -1,6 +1,6 @@
 # The plugin window
 
-How idM's interface becomes a plugin. Branch: `plugin-host`.
+How M Reborn's interface becomes a plugin. Branch: `plugin-host`.
 
 ## The rule
 

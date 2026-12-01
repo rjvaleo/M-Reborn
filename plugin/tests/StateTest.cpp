@@ -356,9 +356,9 @@ int main()
         if (haveMidiStack)
         {
             require (name.isNotEmpty(), "a port is published");
-            require (name.startsWith ("idM"), "under a name a user would recognise");
+            require (name.startsWith ("M Reborn"), "under a name a user would recognise");
             require (inputName.isNotEmpty(), "an input port is published");
-            require (inputName.startsWith ("to idM"), "under the manual's own name for it");
+            require (inputName.startsWith ("to M Reborn"), "under the manual's own name for it");
         }
         else
         {

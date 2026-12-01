@@ -115,7 +115,7 @@ function useElementSize() {
 /**
  * `onExitToPatch` is the one concession to living inside idMLab: when it is
  * supplied a "Return to Patch" item appears at the foot of the View menu.
- * Absent — which is how idM's own entry point mounts this — nothing about
+ * Absent — which is how M Reborn's own entry point mounts this — nothing about
  * the app changes.
  */
 /**

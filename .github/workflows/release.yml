@@ -55,13 +55,13 @@ jobs:
         include:
           - name: macOS
             os: macos-14
-            asset: idM-macOS-universal
+            asset: M-Reborn-macOS-universal
           - name: Windows
             os: windows-2022
-            asset: idM-Windows-x64
+            asset: M-Reborn-Windows-x64
           - name: Linux
             os: ubuntu-22.04
-            asset: idM-Linux-x86_64
+            asset: M-Reborn-Linux-x86_64
 
     steps:
       - uses: actions/checkout@v4
@@ -112,8 +112,8 @@ jobs:
       - name: Validate the Audio Units
         if: runner.os == 'macOS'
         run: |
-          auval -v aumu idMa Rjvl
-          auval -v aumi idMm Rjvl
+          auval -v aumu MRbn Rjvl
+          auval -v aumi MRbm Rjvl
 
       - name: Collect
         shell: bash
@@ -127,17 +127,17 @@ jobs:
           copy() { [ -e "$1" ] && cp -R "$1" "$OUT/" && echo "  + $(basename "$1")" || true; }
 
           echo "collecting for $RUNNER_OS:"
-          copy "$ART/VST3/idM.vst3"
-          copy "$ART/CLAP/idM.clap"
+          copy "$ART/VST3/M Reborn.vst3"
+          copy "$ART/CLAP/M Reborn.clap"
 
           if [ "$RUNNER_OS" = "macOS" ]; then
-            copy "$ART/AU/idM.component"
-            copy "$MIDI_ART/AU/idM MIDI.component"
-            copy "$ART/Standalone/idM.app"
+            copy "$ART/AU/M Reborn.component"
+            copy "$MIDI_ART/AU/M Reborn MIDI.component"
+            copy "$ART/Standalone/M Reborn.app"
           elif [ "$RUNNER_OS" = "Windows" ]; then
-            copy "$ART/Standalone/idM.exe"
+            copy "$ART/Standalone/M Reborn.exe"
           else
-            copy "$ART/Standalone/idM"
+            copy "$ART/Standalone/M Reborn"
           fi
 
           cp LICENSE "$OUT/"
@@ -151,17 +151,17 @@ jobs:
         run: |
           OUT="staging/${{ matrix.asset }}"
           {
-            echo "idM ${{ github.event.inputs.tag || github.ref_name }}"
+            echo "M Reborn ${{ github.event.inputs.tag || github.ref_name }}"
             echo
             echo "These builds are NOT code-signed or notarised."
             echo
             case "$RUNNER_OS" in
               macOS)
                 echo "Copy into:"
-                echo "  idM.component, idM MIDI.component -> ~/Library/Audio/Plug-Ins/Components/"
-                echo "  idM.vst3                          -> ~/Library/Audio/Plug-Ins/VST3/"
-                echo "  idM.clap                          -> ~/Library/Audio/Plug-Ins/CLAP/"
-                echo "  idM.app                           -> /Applications/"
+                echo "  M Reborn.component, M Reborn MIDI.component -> ~/Library/Audio/Plug-Ins/Components/"
+                echo "  M Reborn.vst3                          -> ~/Library/Audio/Plug-Ins/VST3/"
+                echo "  M Reborn.clap                          -> ~/Library/Audio/Plug-Ins/CLAP/"
+                echo "  M Reborn.app                           -> /Applications/"
                 echo
                 echo "Because the download is quarantined and unsigned, macOS will refuse"
                 echo "to load it until you clear that flag. From Terminal, in this folder:"
@@ -171,20 +171,20 @@ jobs:
                 ;;
               Windows)
                 echo "Copy into:"
-                echo "  idM.vst3 -> C:\\\\Program Files\\\\Common Files\\\\VST3\\\\"
-                echo "  idM.clap -> C:\\\\Program Files\\\\Common Files\\\\CLAP\\\\"
-                echo "  idM.exe  -> anywhere you like"
+                echo "  M Reborn.vst3 -> C:\\\\Program Files\\\\Common Files\\\\VST3\\\\"
+                echo "  M Reborn.clap -> C:\\\\Program Files\\\\Common Files\\\\CLAP\\\\"
+                echo "  M Reborn.exe  -> anywhere you like"
                 echo
-                echo "idM's interface renders in Microsoft Edge WebView2. It ships with"
+                echo "M Reborn's interface renders in Microsoft Edge WebView2. It ships with"
                 echo "current Windows; if the plugin window is blank, install the"
                 echo "'Microsoft Edge WebView2 Runtime' (Evergreen) from Microsoft and"
-                echo "reopen it. idM writes which engine it got to its log."
+                echo "reopen it. M Reborn writes which engine it got to its log."
                 ;;
               Linux)
                 echo "Copy into:"
-                echo "  idM.vst3 -> ~/.vst3/"
-                echo "  idM.clap -> ~/.clap/"
-                echo "  idM      -> anywhere on your PATH"
+                echo "  M Reborn.vst3 -> ~/.vst3/"
+                echo "  M Reborn.clap -> ~/.clap/"
+                echo "  M Reborn      -> anywhere on your PATH"
                 echo
                 echo "Needs libwebkit2gtk (4.1 or 4.0) at runtime for the interface."
                 ;;
@@ -192,7 +192,7 @@ jobs:
             echo
             echo "Getting MIDI out of it, and which hosts are known to work, are in"
             echo "README.md and HOSTS.md. Please report what you find:"
-            echo "https://github.com/rjvaleo/idM/issues"
+            echo "https://github.com/rjvaleo/M-Reborn/issues"
           } > "$OUT/INSTALL.txt"
           cat "$OUT/INSTALL.txt"
 
@@ -244,7 +244,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.inputs.tag || github.ref_name }}
-          name: idM ${{ github.event.inputs.tag || github.ref_name }}
+          name: M Reborn ${{ github.event.inputs.tag || github.ref_name }}
           draft: true
           prerelease: true
           generate_release_notes: true
@@ -261,9 +261,9 @@ jobs:
             | Linux (x86_64) | VST3, CLAP, Standalone |
 
             Getting MIDI *out* of it takes one routing step in most hosts — see
-            [Getting MIDI out of it](https://github.com/rjvaleo/idM#getting-midi-out-of-it).
+            [Getting MIDI out of it](https://github.com/rjvaleo/M-Reborn#getting-midi-out-of-it).
 
             Please report what you find, including hosts where it does not work:
-            https://github.com/rjvaleo/idM/issues
+            https://github.com/rjvaleo/M-Reborn/issues
 
             `SHA256SUMS.txt` covers every archive here.

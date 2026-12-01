@@ -1,6 +1,6 @@
-# idM — plugin shell
+# M Reborn — plugin shell
 
-JUCE 9 host for the idM engine. One target yields **AU**, **VST3**, **CLAP** and
+JUCE 9 host for the M Reborn engine. One target yields **AU**, **VST3**, **CLAP** and
 **Standalone**; a second yields the **AU MIDI-effect** build for Logic's MIDI FX
 slot.
 
@@ -16,14 +16,14 @@ these two musical positions?
 
 | | Instrument | MIDI FX |
 |---|---|---|
-| Product | `idM` | `idM MIDI` |
-| Bundle ID | `com.rjvaleo.idm` | `com.rjvaleo.idmmidi` |
+| Product | `M Reborn` | `M Reborn MIDI` |
+| Bundle ID | `com.rjvaleo.idm` | `com.rjvaleo.mrebornmidi` |
 | AU type | `aumu` | `aumi` |
-| Plugin code | `idMa` | `idMm` |
+| Plugin code | `MRbn` | `MRbm` |
 | Manufacturer | `Rjvl` | `Rjvl` |
 
 JUCE's docs require a plugin code to contain exactly one upper-case letter, and
-`idMa` / `idMm` satisfy that — both pass `auval`. They do *not* follow the
+`MRbn` / `MRbm` satisfy that — both pass `auval`. They do *not* follow the
 further GarageBand 10.3 convention of an upper-case first letter, which is a
 deliberate trade for matching the product name.
 
@@ -56,7 +56,7 @@ already exists. That is not hypothetical — the deployment target sat below
 
 Check what you actually built:
 
-    lipo -archs ~/Library/Audio/Plug-Ins/Components/"idM.component"/Contents/MacOS/idM
+    lipo -archs ~/Library/Audio/Plug-Ins/Components/"M Reborn.component"/Contents/MacOS/M Reborn
     arch -x86_64 plugin/build/IdmConformance
 
 `COPY_PLUGIN_AFTER_BUILD` installs into `~/Library/Audio/Plug-Ins/` on macOS, so
@@ -86,10 +86,10 @@ the same way. There is deliberately no workaround baked into `CMakeLists.txt`.
 
 ## Validating the AU
 
-    rm -rf ~/Library/Audio/Plug-Ins/Components/"idM.component"
+    rm -rf ~/Library/Audio/Plug-Ins/Components/"M Reborn.component"
     cmake --build plugin/build -j
-    auval -v aumu idMa Rjvl
-    auval -v aumi idMm Rjvl
+    auval -v aumu MRbn Rjvl
+    auval -v aumi MRbm Rjvl
 
 **Clear the installed component first.** `auval` validates whatever is in
 `~/Library/Audio/Plug-Ins/Components`, not what you just built. A failed build
@@ -106,11 +106,11 @@ webview settles, and writes what it finds to the file named by
       -DCMAKE_CXX_FLAGS=-DIDM_UI_PROBE=1
     cmake --build plugin/build-probe --target IdmPlugin_Standalone -j
     open --env IDM_UI_PROBE_OUT=/tmp/probe.txt \
-      "plugin/build-probe/IdmPlugin_artefacts/Release/Standalone/idM.app"
+      "plugin/build-probe/IdmPlugin_artefacts/Release/Standalone/M Reborn.app"
     cat /tmp/probe.txt
 
 **Launch with `open`, not by running the binary.** Executing
-`idM.app/Contents/MacOS/idM` straight from a shell exits after a
+`M Reborn.app/Contents/MacOS/M Reborn` straight from a shell exits after a
 second without ever constructing the editor, silently and with status 0. Going
 through LaunchServices gives it the GUI session it needs.
 

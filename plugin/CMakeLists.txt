@@ -120,11 +120,11 @@ juce_add_binary_data(IdmUI
   SOURCES     "${IDM_UI_HTML}")
 
 juce_add_plugin(IdmPlugin
-  PRODUCT_NAME              "idM"
+  PRODUCT_NAME              "M Reborn"
   COMPANY_NAME              "rjvaleo"
-  BUNDLE_ID                 "com.rjvaleo.idm"
+  BUNDLE_ID                 "com.rjvaleo.mreborn"
   PLUGIN_MANUFACTURER_CODE  Rjvl
-  PLUGIN_CODE               idMa
+  PLUGIN_CODE               MRbn
   FORMATS                   AU VST3 Standalone
   IS_SYNTH                  TRUE
   NEEDS_MIDI_INPUT          TRUE
@@ -164,11 +164,11 @@ juce_add_plugin(IdmPlugin
 # is exactly how the first Linux CI run died.
 if(APPLE)
 juce_add_plugin(IdmMidiPlugin
-  PRODUCT_NAME              "idM MIDI"
+  PRODUCT_NAME              "M Reborn MIDI"
   COMPANY_NAME              "rjvaleo"
-  BUNDLE_ID                 "com.rjvaleo.idmmidi"
+  BUNDLE_ID                 "com.rjvaleo.mrebornmidi"
   PLUGIN_MANUFACTURER_CODE  Rjvl
-  PLUGIN_CODE               idMm
+  PLUGIN_CODE               MRbm
   FORMATS                   AU
   IS_SYNTH                  FALSE
   NEEDS_MIDI_INPUT          TRUE
@@ -315,5 +315,5 @@ target_link_libraries(IdmMidiListen PRIVATE
   juce::juce_recommended_config_flags)
 
 clap_juce_extensions_plugin(TARGET IdmPlugin
-  CLAP_ID "com.rjvaleo.idm"
+  CLAP_ID "com.rjvaleo.mreborn"
   CLAP_FEATURES instrument "note effect" sequencer generative algorithmic)

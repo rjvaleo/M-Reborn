@@ -117,7 +117,7 @@ export async function saveProject(
         projectFileHandle = await showSaveFilePicker.call(window, {
           suggestedName: name,
           types: [{
-            description: "idM project",
+            description: "M Reborn project",
             accept: {
               "application/x-idm": [EXTENSION],
               "application/json": [".json"],

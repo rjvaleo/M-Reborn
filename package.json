@@ -1,18 +1,18 @@
 {
-  "name": "idm",
+  "name": "m-reborn",
   "private": true,
   "version": "0.9.0-alpha",
   "type": "module",
-  "description": "idM — an algorithmic composer inspired by M, the classic sequencer. Runs in a browser, as a standalone app, and as an AU / VST3 / CLAP plugin that generates MIDI.",
+  "description": "M Reborn — an algorithmic composer inspired by M, the classic sequencer. Runs in a browser, as a standalone app, and as an AU / VST3 / CLAP plugin that generates MIDI.",
   "license": "AGPL-3.0-or-later",
   "author": "rjvaleo",
-  "homepage": "https://github.com/rjvaleo/idM",
+  "homepage": "https://github.com/rjvaleo/M-Reborn",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rjvaleo/idM.git"
+    "url": "git+https://github.com/rjvaleo/M-Reborn.git"
   },
   "bugs": {
-    "url": "https://github.com/rjvaleo/idM/issues"
+    "url": "https://github.com/rjvaleo/M-Reborn/issues"
   },
   "keywords": [
     "midi",

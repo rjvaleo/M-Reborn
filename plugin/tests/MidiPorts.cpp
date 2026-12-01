@@ -1,6 +1,6 @@
 // Lists the MIDI ports the machine can see.
 //
-// idM opens a virtual output so anything on the machine can receive it without
+// M Reborn opens a virtual output so anything on the machine can receive it without
 // a cable, and a virtual input so anything can play into it. The names are
 // crossed over from the other side: our output is an input to everyone else,
 // and our input is one of their outputs. Both lists are printed for that

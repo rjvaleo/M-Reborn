@@ -155,8 +155,8 @@ jobs:
       - name: Validate the Audio Units
         if: runner.os == 'macOS'
         run: |
-          auval -v aumu idMa Rjvl
-          auval -v aumi idMm Rjvl
+          auval -v aumu MRbn Rjvl
+          auval -v aumi MRbm Rjvl
 
       # Proof of what was actually produced, in the log, where a claim about it
       # can be checked rather than believed.
@@ -164,9 +164,8 @@ jobs:
         shell: bash
         run: |
           find plugin/build -name '*.vst3' -o -name '*.component' -o -name '*.clap' \
-            -o -name 'idM.exe' -o -name 'idM.app' | sort
+            -o -name 'M Reborn.exe' -o -name 'M Reborn.app' | sort
           if [ "$RUNNER_OS" = "macOS" ]; then
-            for b in $(find plugin/build -path '*Release*' -name idM -type f); do
-              echo "$b: $(lipo -archs "$b")"
-            done
+            find plugin/build -path '*Release*' -name 'M Reborn' -type f -print0 |
+              while IFS= read -r -d '' b; do echo "$b: $(lipo -archs "$b")"; done
           fi

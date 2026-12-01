@@ -1,10 +1,21 @@
 # Changelog
 
-All notable changes to idM are recorded here. The format follows
+All notable changes to M Reborn (idM until December 2026) are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Pre-1.0 releases are
 alpha: the interface, the audio rack, and the `.idm` document may still
 change between minor versions.
+
+
+## [Unreleased]
+
+### Changed
+- **idM is now M Reborn.** The plugin, the app, the AU MIDI effect, the homepage
+  and the repository (now `rjvaleo/M-Reborn`) carry the new name. The plugin has
+  new identifiers (AU `aumu MRbn Rjvl` and `aumi MRbm Rjvl`, bundle IDs
+  `com.rjvaleo.mreborn` and `com.rjvaleo.mrebornmidi`), so hosts see it as a new
+  plugin: a set saved with idM won't find it. Project files keep the `.idm`
+  extension, so every project saved so far still opens.
 
 ## [0.9.0-alpha] — 2026-08-30
 

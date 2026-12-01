@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 #
-# idM control script — start/stop the dev server and open the app.
+# M Reborn control script — start/stop the dev server and open the app.
 #
-#   ./idm.sh start     start the server (installs deps if needed) + open browser
-#   ./idm.sh stop      stop the server
-#   ./idm.sh restart   stop then start
-#   ./idm.sh status    show whether it's running
+#   ./mreborn.sh start     start the server (installs deps if needed) + open browser
+#   ./mreborn.sh stop      stop the server
+#   ./mreborn.sh restart   stop then start
+#   ./mreborn.sh status    show whether it's running
 #
-# Override the port with:  IDM_PORT=5200 ./idm.sh start
+# Override the port with:  IDM_PORT=5200 ./mreborn.sh start
 #
 set -euo pipefail
 
@@ -32,7 +32,7 @@ is_running() {
 
 start() {
   if is_running; then
-    echo "idM already running (pid $(cat "$PIDFILE")) at $URL"
+    echo "M Reborn already running (pid $(cat "$PIDFILE")) at $URL"
     open_url
     return 0
   fi
@@ -42,14 +42,14 @@ start() {
     npm install
   fi
 
-  echo "Starting idM dev server on port ${PORT}…"
+  echo "Starting M Reborn dev server on port ${PORT}…"
   nohup npx vite --port "$PORT" --strictPort --no-open >"$LOG" 2>&1 &
   echo $! >"$PIDFILE"
 
   # Wait for the server to answer (up to ~30s).
   for _ in $(seq 1 60); do
     if curl -sf -o /dev/null "$URL"; then
-      echo "idM is running at $URL (pid $(cat "$PIDFILE"))"
+      echo "M Reborn is running at $URL (pid $(cat "$PIDFILE"))"
       open_url
       return 0
     fi
@@ -86,7 +86,7 @@ stop() {
   fi
   pkill -f "vite --port ${PORT}" 2>/dev/null || true
 
-  if [ "$stopped" = 1 ]; then echo "idM stopped."; else echo "idM was not running."; fi
+  if [ "$stopped" = 1 ]; then echo "M Reborn stopped."; else echo "M Reborn was not running."; fi
 }
 
 status() {

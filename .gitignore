@@ -33,7 +33,7 @@ coverage/
 .vite/
 
 # generated standalone preview (regenerate with: npm run build:single)
-idM-preview.html
+M Reborn-preview.html
 
 # os / editor
 .DS_Store

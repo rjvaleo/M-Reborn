@@ -18,7 +18,7 @@ Diagnostics::Diagnostics()
     // an archaeology of every run since the plugin was installed.
     logFile.replaceWithText ({});
 
-    log ("--- idM started ---");
+    log ("--- M Reborn started ---");
 }
 
 void Diagnostics::log (const juce::String& line)

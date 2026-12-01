@@ -419,7 +419,7 @@ int main()
     juce::VST3PluginFormat midiVst3;
     const auto midiVst3Path = artefacts.getParentDirectory()
                                        .getParentDirectory()
-                                       .getChildFile ("IdmMidiPlugin_artefacts/Release/VST3/idM MIDI.vst3");
+                                       .getChildFile ("IdmMidiPlugin_artefacts/Release/VST3/M Reborn MIDI.vst3");
 
     if (midiVst3Path.exists())
         testFormat (midiVst3, midiVst3Path.getFullPathName());
@@ -428,14 +428,14 @@ int main()
     juce::AudioUnitPluginFormat midiAu;
     const auto midiAuPath = artefacts.getParentDirectory()
                                      .getParentDirectory()
-                                     .getChildFile ("IdmMidiPlugin_artefacts/Release/AU/idM MIDI.component");
+                                     .getChildFile ("IdmMidiPlugin_artefacts/Release/AU/M Reborn MIDI.component");
 
     if (midiAuPath.exists())
         testFormat (midiAu, midiAuPath.getFullPathName());
    #endif
 
     juce::VST3PluginFormat vst3;
-    const auto vst3Path = artefacts.getChildFile ("VST3/idM.vst3");
+    const auto vst3Path = artefacts.getChildFile ("VST3/M Reborn.vst3");
 
     if (vst3Path.exists())
         testFormat (vst3, vst3Path.getFullPathName());
@@ -447,7 +447,7 @@ int main()
 
    #if JUCE_PLUGINHOST_AU && JUCE_MAC
     juce::AudioUnitPluginFormat au;
-    const auto auPath = artefacts.getChildFile ("AU/idM.component");
+    const auto auPath = artefacts.getChildFile ("AU/M Reborn.component");
 
     if (auPath.exists())
         testFormat (au, auPath.getFullPathName());

@@ -1,4 +1,4 @@
-# Moving idM to JUCE
+# Moving M Reborn to JUCE
 
 The plugin is JUCE and C++. The engine moves into it. Nothing else.
 

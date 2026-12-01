@@ -62,7 +62,7 @@ public:
     juce::AudioProcessorEditor* createEditor() override;
     bool hasEditor() const override { return true; }
 
-    const juce::String getName() const override { return "idM"; }
+    const juce::String getName() const override { return "M Reborn"; }
 
     bool acceptsMidi() const override { return true; }
     bool producesMidi() const override { return true; }
@@ -256,7 +256,7 @@ private:
 
     /** Our own MIDI destination, in the plugin as well as the standalone. */
     std::unique_ptr<juce::MidiOutput> midiOut;
-    /** And our own MIDI source, so other software can play into idM without a
+    /** And our own MIDI source, so other software can play into M Reborn without a
         host in between - the manual's "to M" ports. macOS and Linux only. */
     std::unique_ptr<juce::MidiInput> midiIn;
     bool portOpened = false;

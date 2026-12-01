@@ -56,8 +56,8 @@ void IdmProcessor::openStandalonePort()
     // told to select would not be the one they see.
     for (int attempt = 1; attempt <= 16 && midiOut == nullptr; ++attempt)
     {
-        const auto name = attempt == 1 ? juce::String ("idM")
-                                       : "idM " + juce::String (attempt);
+        const auto name = attempt == 1 ? juce::String ("M Reborn")
+                                       : "M Reborn " + juce::String (attempt);
 
         midiOut = juce::MidiOutput::createNewDevice (name);
     }
@@ -80,13 +80,13 @@ void IdmProcessor::openStandalonePort()
         midiOut->startBackgroundThread();
 
     // The manual's "to M 1" and "to M 2": a destination other software can send
-    // into, so idM can be played from another program without a host between
+    // into, so M Reborn can be played from another program without a host between
     // them. Named to match whatever the output ended up called, because a user
-    // told to look for "idM" should find "to idM" beside it.
-    const auto suffix = midiOut != nullptr ? midiOut->getName().fromFirstOccurrenceOf ("idM", false, false)
+    // told to look for "M Reborn" should find "to M Reborn" beside it.
+    const auto suffix = midiOut != nullptr ? midiOut->getName().fromFirstOccurrenceOf ("M Reborn", false, false)
                                            : juce::String();
 
-    midiIn = juce::MidiInput::createNewDevice ("to idM" + suffix, this);
+    midiIn = juce::MidiInput::createNewDevice ("to M Reborn" + suffix, this);
 
     if (midiIn != nullptr)
         midiIn->start();
